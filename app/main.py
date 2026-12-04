@@ -8,7 +8,6 @@ from app.routes.downloader import router as download_route
 load_dotenv()
 
 frontend = os.getenv("FRONTEND_URL")
-print(f"Allowed frontend origin: {repr(frontend)}")
 
 app = FastAPI(title="Youtube Download API")
 
