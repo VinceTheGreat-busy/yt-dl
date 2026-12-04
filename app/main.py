@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 from app.routes.downloader import router as download_route
 
 load_dotenv()
-frontend = os.getenv("FRONTEND_URL", "http://localhost:5173")
+frontend = os.getenv("FRONTEND_URL")
 appName = os.getenv("APP_NAME", "YT Free Download")
 
 app = FastAPI(title="Youtube Download API")
