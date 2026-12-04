@@ -9,7 +9,14 @@ load_dotenv()
 
 frontend = os.getenv("FRONTEND_URL")
 
-app = FastAPI(title="Youtube Download API")
+app = FastAPI(
+    title="Youtube Download API",
+    telemetry={
+        "tracing": False,
+        "metrics": False,
+        "logs": False,
+    },
+)
 
 app.add_middleware(
     CORSMiddleware,
@@ -19,8 +26,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
 @app.get("/")
 def home():
     return {"Message": f"{frontend} is running"}
+
 
 app.include_router(download_route)
